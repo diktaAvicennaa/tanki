@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDRO Monitoring System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col p-4 relative justify-center">
+
+    <!-- header -->
+    <header class="bg-white rounded-2xl p-4 shadow-sm border border-white mb-6 flex justify-between items-center max-w-5xl mx-auto w-full">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-white shadow-md shadow-blue-200">
+                <i class="fa-solid fa-water text-xl"></i>
+            </div>
+            <div class="leading-tight">
+                <h1 class="text-lg font-extrabold text-slate-800 tracking-tight">HY<span class="text-blue-500">DRO</span></h1>
+                <p class="text-[10px] text-slate-400 font-semibold tracking-wide">Monitoring System</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-5">
+            <div class="flex items-center gap-2 text-blue-500 font-bold text-xs tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                AKTIVE
+            </div>
+            <button onclick="toggleSettings()" class="btn-settings w-10 h-10 flex items-center justify-center">
+                <i class="fa-solid fa-cog text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-5xl w-full mx-auto flex-grow h-full items-stretch pb-10">
+        
+        <div class="flex flex-col gap-6 lg:col-span-1">
+            
+            <!-- volume card -->
+            <div class="custom-card accent-blue justify-between" style="min-height: 200px;">
+                <div class="flex justify-between items-start">
+                    <div class="card-icon-box">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-0.5">VOLUME</p>
+                    <div class="flex items-baseline gap-1">
+                        <span id="volumeText" class="text-3xl font-extrabold text-slate-900 tracking-tight">0</span>
+                        <span class="text-base font-bold text-blue-500">L</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-[10px] text-slate-500">
+                    <span>Kapasitas</span>
+                    <span class="border border-slate-200 bg-slate-50 px-2 py-0.5 rounded text-slate-700 font-bold"><span id="capacityLabel">1000</span> L</span>
+                </div>
+            </div>
+
+            <!-- system status card -->
+            <div class="custom-card accent-blue justify-between" style="min-height: 180px;">
+                <div class="flex justify-between items-start w-full">
+                    <div class="card-icon-box bg-blue-50 text-blue-500">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <span class="text-[10px] text-slate-300 font-medium tracking-wide">system</span>
+                </div>
+
+                <div class="mt-4">
+                    <h3 id="statusText" class="text-2xl font-bold text-blue-500 mb-0.5 tracking-tight">NORMAL</h3>
+                    <p id="statusDesc" class="text-[10px] text-slate-500 font-medium">Isi tanki normal</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- center column (tank) -->
+        <div class="lg:col-span-1 flex justify-center items-stretch">
+            <div class="custom-card tank-card relative shadow-xl border-0 w-full max-w-[320px] mx-auto" style="min-height: 400px;">
+                <div class="tank-wrapper">
+                    <!-- labels -->
+                    <div class="measure-pill" style="top: 20%">80%</div>
+                    <div class="measure-line" style="top: 20%"></div>
+                    
+                    <div class="measure-pill" style="top: 40%">60%</div>
+                    <div class="measure-line" style="top: 40%"></div>
+                    
+                    <div class="measure-pill" style="top: 60%">40%</div>
+                    <div class="measure-line" style="top: 60%"></div>
+                    
+                    <div class="measure-pill" style="top: 80%">20%</div>
+                    <div class="measure-line" style="top: 80%"></div>
+
+                    <!-- air -->
+                    <div id="waterElement" class="water"></div>
+
+                    <!-- gelembung -->
+                    <div class="bubble w-1.5 h-1.5 left-[20%]"></div>
+                    <div class="bubble w-2 h-2 left-[50%] animation-delay-2000"></div>
+                    <div class="bubble w-1.5 h-1.5 left-[70%] animation-delay-4000"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- kolom kanan -->
+        <div class="flex flex-col gap-6 lg:col-span-1">
+            
+            <!-- level card -->
+            <div class="custom-card accent-blue justify-between" style="min-height: 200px;">
+                <div class="card-icon-box mb-4">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                
+                <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-0.5">LEVEL</p>
+                    <div class="flex items-baseline gap-1">
+                        <span id="levelText" class="text-4xl font-extrabold text-slate-900 tracking-tight">50</span>
+                        <span class="text-xl font-bold text-blue-500">%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- trend card -->
+            <div class="custom-card accent-blue justify-between relative overflow-hidden" style="min-height: 180px;">
+                <div class="flex justify-between items-start mb-2 relative z-10">
+                    <div class="card-icon-box">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="text-[10px] text-slate-300 font-medium tracking-wide">Live Data</span>
+                </div>
+
+                <div class="relative z-10">
+                    <h3 id="trendText" class="text-3xl font-bold text-slate-900 mb-6 tracking-tight">NAIK</h3>
+                </div>
+
+                <!-- chart area -->
+                <div class="w-full h-28 relative -mb-6 -mx-4">
+                    <div class="absolute inset-0 flex flex-col justify-between pointer-events-none px-8 pb-6 opacity-30">
+                        <div class="border-t border-slate-300 w-full h-0"></div>
+                        <div class="border-t border-slate-300 w-full h-0"></div>
+                        <div class="border-t border-slate-300 w-full h-0"></div>
+                    </div>
+                    <div class="absolute left-4 top-0 bottom-8 flex flex-col justify-between text-[9px] text-slate-400 font-bold">
+                        <span>100</span>
+                        <span>50</span>
+                        <span>0</span>
+                    </div>
+                    
+                    <svg id="chartSvg" class="w-full h-full pl-8" preserveAspectRatio="none" viewBox="0 0 100 100">
+                        <path id="chartLine" class="chart-path" d="M0,100 C20,100 20,50 50,50 S80,20 100,20" vector-effect="non-scaling-stroke"/>
+                        <circle id="chartDot" class="chart-dot" r="4" cx="100" cy="20" />
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- footer -->
+    <div class="footer-badge-container">
+        <div class="footer-badge">
+            <i class="fa-solid fa-desktop"></i>
+            <span>Powered by <span class="arduino-text">Arduino Indonesia</span></span>
+        </div>
+    </div>
+
+    <!-- modal setingg -->
+    <div id="settingsModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/20 backdrop-blur-sm hidden opacity-0 transition-all duration-300">
+        <div class="bg-white w-80 rounded-2xl p-6 shadow-2xl transform scale-95 transition-all duration-300">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="font-bold text-slate-800 text-sm">Konfigurasi</h3>
+                <button onclick="toggleSettings()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-2">Kapasitas (Liter)</label>
+                    <input type="number" id="inputCapacity" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-bold text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all" placeholder="1000">
+                </div>
+                <button onclick="saveSettings()" class="w-full py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-bold text-xs transition-colors shadow-md shadow-blue-200">SIMPAN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
